@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Tweet Sentiment Demo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/static/styles.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  </head>
+  <body>
+    <header class="header">
+      <div class="container header-inner">
+        <div>
+          <div class="kicker">Tweet Sentiment</div>
+          <h1 class="hero">Positive / Negative Classification</h1>
+          <p class="sub">
+            Live prediction + dataset insights from <code>tweets/sentiment_predictions.csv</code>
+          </p>
+        </div>
+        <div class="header-actions">
+          <a class="pill pill-white" href="#insights">View insights</a>
+          <a class="pill pill-black" href="#predict">Try live prediction</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="container grid">
+      <section class="card" id="predict">
+        <h2 class="card-title">Live Prediction</h2>
+        <p class="card-sub">Type a tweet and get a positive/negative label.</p>
+
+        <label class="label" for="tweetInput">Tweet text</label>
+        <textarea id="tweetInput" rows="6" placeholder="Type a tweet here..."></textarea>
+
+        <div class="row">
+          <div class="field field-btn">
+            <button id="predictBtn" class="pill pill-warm">Predict</button>
+          </div>
+        </div>
+
+        <div id="predictResult" class="result muted">Enter text and click Predict.</div>
+      </section>
+
+      <section class="card" id="insights">
+        <div class="row space">
+          <div>
+            <h2 class="card-title">Dataset Insights</h2>
+            <div id="status" class="muted">Loading insights…</div>
+          </div>
+          <div class="row">
+            <button id="refreshBtn" class="pill pill-white">Refresh</button>
+          </div>
+        </div>
+
+        <div class="charts">
+          <div class="chart">
+            <h3 class="chart-title">Positive vs Negative</h3>
+            <canvas id="sentimentChart"></canvas>
+          </div>
+          <div class="chart">
+            <h3 class="chart-title">Compound Distribution</h3>
+            <canvas id="histChart"></canvas>
+          </div>
+          <div class="chart">
+            <h3 class="chart-title">Tweet Length vs Compound (Binned)</h3>
+            <canvas id="lengthChart"></canvas>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2 class="card-title">Example Tweets</h2>
+        <div class="two">
+          <div>
+            <h3 class="chart-title">Most positive</h3>
+            <div id="topPositive" class="examples"></div>
+          </div>
+          <div>
+            <h3 class="chart-title">Most negative</h3>
+            <div id="topNegative" class="examples"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container muted">
+        API: <code>/api/predict</code> and <code>/api/insights</code>
+      </div>
+    </footer>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>
